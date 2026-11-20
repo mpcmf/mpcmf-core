@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0c723a72ae224952fdac37890c2c5b51",
+    "content-hash": "f9f1560f7e3be09fd9de07193a0da98f",
     "packages": [
         {
             "name": "alcaeus/mongo-php-adapter",
@@ -1160,13 +1160,13 @@
             "version": "2.x-dev",
             "source": {
                 "type": "git",
-                "url": "https://github.com/infostars/Slim.git",
-                "reference": "0e6d3573c4c525be80ffc4a3e66b7189d4af1e3a"
+                "url": "https://github.com/pltrm/Slim.git",
+                "reference": "84c273b9fbeb04e235a902c7e488d773479c2e1b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/infostars/Slim/zipball/0e6d3573c4c525be80ffc4a3e66b7189d4af1e3a",
-                "reference": "0e6d3573c4c525be80ffc4a3e66b7189d4af1e3a",
+                "url": "https://api.github.com/repos/pltrm/Slim/zipball/84c273b9fbeb04e235a902c7e488d773479c2e1b",
+                "reference": "84c273b9fbeb04e235a902c7e488d773479c2e1b",
                 "shasum": ""
             },
             "require": {
@@ -1177,6 +1177,7 @@
                 "phpseclib/mcrypt_compat": "Polyfil for mcrypt extension"
             },
             "type": "library",
+            "default-branch": true,
             "autoload": {
                 "psr-0": {
                     "Slim": "."
@@ -1200,7 +1201,7 @@
                 "router"
             ],
             "support": {
-                "source": "https://github.com/infostars/Slim/tree/2.x"
+                "source": "https://github.com/pltrm/Slim/tree/2.x"
             },
             "funding": [
                 {
@@ -1212,7 +1213,7 @@
                     "url": "https://tidelift.com/funding/github/packagist/slim/slim"
                 }
             ],
-            "time": "2022-08-12T15:32:34+00:00"
+            "time": "2026-11-18T17:54:46+00:00"
         },
         {
             "name": "smarty/smarty",
