@@ -107,8 +107,6 @@ class cache
         $dirname = dirname($cachePath);
         if (file_exists($cachePath) && !@chmod($cachePath, 0777)) {
             @unlink($cachePath);
-        } elseif(!file_exists($dirname)) {
-            @mkdir($dirname, 0777, true);
         }
 
         $storeData = [
@@ -118,11 +116,20 @@ class cache
 
         $attempts = 5;
         do {
-            $result = file_put_contents($cachePath, serialize($storeData));
+            $result = false;
+            // Several processes may write the same cache path at once: a recursive mkdir fails
+            // when another process creates one of the directories first, so check again and retry
+            if (is_dir($dirname) || @mkdir($dirname, 0777, true) || is_dir($dirname)) {
+                try {
+                    $result = @file_put_contents($cachePath, serialize($storeData));
+                } catch (\ErrorException $errorException) {
+                    $result = false;
+                }
+            }
             if($result !== false) {
                 break;
             }
             usleep(10000);
-        } while($result === false && --$attempts > 0);
+        } while(--$attempts > 0);
     }
 }
